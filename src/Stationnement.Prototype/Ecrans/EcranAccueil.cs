@@ -7,13 +7,13 @@ public sealed class EcranAccueil : EcranPrototype
 {
     public override string Titre => "Simulation des barrières de péage";
     public override string Fil => "Accueil";
-    public override string Indice => "Choisissez la borne ou le poste à présenter. Aucun traitement n'est lancé.";
+    public override string Indice => "Les bornes enregistrent les entrées, les paiements et les passages.";
 
     public EcranAccueil()
     {
         Content = UiKit.Page(1040,
             UiKit.Titre(Demo.Stationnement),
-            UiKit.Lead("Prototype des écrans d'entrée, de sortie, de paiement et de gestion. Les données affichées sont fictives."),
+            UiKit.Lead("Simulation des barrières : ticket, abonnement, paiement et gestion. Les opérations sont conservées au redémarrage."),
             Cartes());
     }
 
