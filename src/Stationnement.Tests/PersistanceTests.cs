@@ -1,3 +1,4 @@
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Stationnement.Core.Entities;
 using Stationnement.Infrastructure;
@@ -13,7 +14,9 @@ public class PersistanceTests
         var chemin = Path.Combine(Path.GetTempPath(), "stationnement-test-" + Guid.NewGuid().ToString("N") + ".db");
         try
         {
-            var options = new DbContextOptionsBuilder<StationnementContext>().UseSqlite("Data Source=" + chemin).Options;
+            var options = new DbContextOptionsBuilder<StationnementContext>()
+                .UseSqlite("Data Source=" + chemin + ";Pooling=False")
+                .Options;
             int id;
             using (var contexte = new StationnementContext(options))
             {
@@ -32,6 +35,7 @@ public class PersistanceTests
         }
         finally
         {
+            SqliteConnection.ClearAllPools();
             if (File.Exists(chemin))
                 File.Delete(chemin);
         }
