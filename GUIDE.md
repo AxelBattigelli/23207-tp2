@@ -1,6 +1,6 @@
-# Guide d'exécution — simulation des barrières
+# Guide d'exécution - simulation des barrières
 
-L'interface reste l'application Avalonia du prototype (pas Windows Forms). Le point de composition est `Program.Main`, qui appelle `Composition.Construire`.
+L'interface utilisée est celle de l'application Avalonia du TP2.
 
 ## Versions
 
@@ -52,7 +52,7 @@ Authentification Windows à la place de `sa` :
 $env:STATIONNEMENT_SQLSERVER = "Server=localhost;Database=Stationnement;Integrated Security=True;TrustServerCertificate=True"
 ```
 
-## SQL Server
+### SQL Server pour les autres plateformes
 
 ```sql
 CREATE DATABASE Stationnement;
